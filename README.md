@@ -23,10 +23,10 @@ This source tree targets Scala 3. The versions currently selected in [build.mill
 | Component | Version |
 | --- | --- |
 | CHIPMUNK | `0.2.0-SNAPSHOT` |
-| Scala | `3.8.4` |
+| Scala | `3.9.0` |
 | Chisel library and compiler plugin | `7.16.0+3-a2d66312-SNAPSHOT` |
 | ScalaTest | `3.2.20` |
-| Bundled Mill launcher default | `1.1.9` |
+| Mill | [Pinned in `build.mill`](build.mill#L1) |
 
 Use the same Chisel version for the library and compiler plugin, with the plugin cross-published for the full Scala version. The snapshot repository is configured in `build.mill`; replacing this dependency with another Chisel build requires checking both Scala 3 artifacts and compiler-plugin compatibility.
 
@@ -53,7 +53,7 @@ package build
 import mill.scalalib.*
 
 object rtl extends ScalaModule {
-  def scalaVersion = "3.8.4"
+  def scalaVersion = "3.9.0"
   val chiselVersion = "7.16.0+3-a2d66312-SNAPSHOT"
 
   override def repositories = super.repositories() ++ Seq(
